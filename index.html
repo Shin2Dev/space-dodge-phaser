@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>Space Dodge - Phaser Game</title>
+    <meta name="description" content="Simple arcade game built with Phaser and Vite" />
+    <meta name="author" content="Mochamad Imam Hanafi" />
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- Font (optional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <!-- Style -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a0a0a;
+            color: white;
+            font-family: 'Press Start 2P', monospace;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            height: 100vh;
+        }
+
+        #game-container {
+            text-align: center;
+        }
+
+        canvas {
+            border: 3px solid #ffffff20;
+            border-radius: 6px;
+        }
+
+        .game-title {
+            margin-bottom: 20px;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="game-container">
+
+        <h1 class="game-title">
+            SPACE DODGE
+        </h1>
+
+        <div id="game"></div>
+
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+
+</html>
