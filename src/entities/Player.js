@@ -5,16 +5,11 @@ export default class Player {
         this.scene = scene
 
         // PLAYER
-        this.sprite = scene.add.rectangle(
-            x, // posisi x
-            y, // posisi y
-            50,  // width
-            50,  // height
-            0x00ff00 // warna hijau
-        )
+        this.sprite = scene.physics.add.image(x, y, 'spaceship')
+        this.sprite.setScale(0.4)
 
         // MENGAKTIFKAN PHYSICS PLAYER -> ARCADE PHYSICS
-        scene.physics.add.existing(this.sprite)
+        // scene.physics.add.existing(this.sprite)
 
         // PLAYER TIDAK BISA KELUAR CANVAS
         this.sprite.body.setCollideWorldBounds(true)

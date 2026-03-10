@@ -1,6 +1,7 @@
 // IMPORT
 import Phaser from "phaser"
 import GameScene from "./scenes/GameScene"
+import MenuScene from "./scenes/MenuScene"
 
 const WIDTH = 800;
 const HEIGHT = 600;
@@ -16,7 +17,6 @@ const config = {
 
     // Digunakan untuk memasukkan canvas kedalam elemen HTML, jika tidak, maka otomatis ke body.
     parent: "game",
-    backgroundColor: "#222222",
 
     // Sistem Physics (Untuk Bergerak).
     physics: {
@@ -32,7 +32,7 @@ const config = {
     },
 
     // Daftar untuk menjalankan GameScene
-    scene: [GameScene]
+    scene: [MenuScene, GameScene]
 }
 
 // UTAMA: MENJALANKAN GAME PHASER

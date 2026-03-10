@@ -3,6 +3,7 @@ export const GAME_WIDTH = 800
 export const GAME_HEIGHT = 600
 
 export const GAMEPLAY_DELAY = 20000
+export const ENEMY_MIN_SPAWN_DISTANCE = 80
 
 // ENEMY BEHAVIOR
 export const ENEMY_SPEED = 150

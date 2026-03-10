@@ -20,36 +20,123 @@
 
     <!-- Font (optional) -->
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
 
     <!-- Style -->
     <style>
         body {
             margin: 0;
             padding: 0;
-            background: #0a0a0a;
+
+            background:
+                radial-gradient(circle at 20% 30%, #1a2a5a 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, #2b1f5a 0%, transparent 40%),
+                #050814;
+
             color: white;
-            font-family: 'Press Start 2P', monospace;
+
+            font-family: 'Orbitron', sans-serif;
 
             display: flex;
             justify-content: center;
             align-items: center;
 
-            height: 100vh;
+            min-height: 100vh;
         }
+
+        body::before {
+            content: "";
+
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+
+            background-image:
+                radial-gradient(white 1px, transparent 1px);
+
+            background-size: 40px 40px;
+
+            opacity: 0.15;
+
+            pointer-events: none;
+        }
+
+        /* LAYOUT */
+
+        .layout {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* GAME AREA */
 
         #game-container {
             text-align: center;
-        }
-
-        canvas {
-            border: 3px solid #ffffff20;
-            border-radius: 6px;
+            z-index: 1;
         }
 
         .game-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 22px;
             margin-bottom: 20px;
-            font-size: 18px;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
+            color: #7fd3ff;
+        }
+
+        /* CANVAS */
+
+        canvas {
+            border: 2px solid #3a6ea5;
+            border-radius: 8px;
+            box-shadow:
+                0 0 20px rgba(0, 150, 255, 0.3),
+                0 0 40px rgba(0, 150, 255, 0.2);
+        }
+
+        /* SIDE PANELS */
+
+        .info-panel {
+            width: 240px;
+            padding: 20px;
+
+            background: rgba(15, 20, 45, 0.85);
+
+            border-radius: 10px;
+
+            border: 1px solid rgba(120, 160, 255, 0.2);
+
+            box-shadow:
+                0 0 15px rgba(0, 0, 0, 0.6);
+        }
+
+        /* TITLES */
+
+        .info-panel h2 {
+            font-size: 16px;
+            margin-top: 0;
+            color: #7fd3ff;
+        }
+
+        .info-panel h3 {
+            font-size: 13px;
+            margin-top: 18px;
+            color: #9ad4ff;
+        }
+
+        /* TEXT */
+
+        .info-panel p {
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .info-panel ul {
+            padding-left: 16px;
+            font-size: 12px;
+            line-height: 1.6;
         }
     </style>
 
@@ -57,13 +144,41 @@
 
 <body>
 
-    <div id="game-container">
+    <div class="layout">
 
-        <h1 class="game-title">
-            SPACE DODGE
-        </h1>
+        <aside class="info-panel left">
+            <h2>HOW TO PLAY</h2>
+            <p>Avoid asteroids and survive as long as possible.</p>
 
-        <div id="game"></div>
+            <h3>CONTROLS</h3>
+            <p>← → Move spaceship</p>
+
+            <h3>TIPS</h3>
+            <ul>
+                <li>Zigzag asteroids change direction</li>
+                <li>Hunter rockets track you</li>
+                <li>Stay near the center</li>
+            </ul>
+        </aside>
+
+        <main id="game-container">
+
+            <h1 class="game-title">SPACE DODGE</h1>
+
+            <div id="game"></div>
+
+        </main>
+
+        <aside class="info-panel right">
+            <h2>GAME INFO</h2>
+            <p>Arcade survival game.</p>
+
+            <h3>GOAL</h3>
+            <p>Get the highest score possible.</p>
+
+            <h3>ENGINE</h3>
+            <p>Built with Phaser</p>
+        </aside>
 
     </div>
 

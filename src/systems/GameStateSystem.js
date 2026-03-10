@@ -13,10 +13,16 @@ export default class GameStateSystem {
 
         this.isGameOver = true
         const scene = this.scene
+
+        scene.createExplosion(scene.player.sprite.x, scene.player.sprite.y)
+        scene.player.sprite.setVisible(false)
+
         scene.cameras.main.shake(300, 0.02)
+
         scene.physics.pause()
         scene.enemySystem.stop()
         scene.waveSystem.stop()
+
         GameOverUI.show(scene, scene.scoreSystem.score)
     }
 

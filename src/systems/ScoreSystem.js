@@ -3,10 +3,22 @@ export default class ScoreSystem {
         this.scene = scene
         this.score = 0
 
-        this.scoreText = scene.add.text(10, 10, "Score: 0", {
-            fontSize: "18px",
-            fill: "#ffffff"
-        })
+        // MENYIMPAN HIGH SCORE
+        const savedHighScore = localStorage.getItem("highscore")
+
+        this.highScore = savedHighScore ? parseInt(savedHighScore) : 0
+
+        // HIGH SCORE
+        this.scoreText = scene.add.text(
+            10,
+            10,
+            `Score: ${this.score} | High Score: ${this.highScore}`,
+            {
+                fontFamily: '"Orbitron"',
+                fontSize: "16px",
+                color: "#ffffff"
+            }
+        ).setDepth(10)
     }
 
     // MEKANIK PENAMBAHAN SKOR
@@ -14,7 +26,15 @@ export default class ScoreSystem {
 
         this.score += points
 
-        this.scoreText.setText("Score: " + this.score)
+        if (this.score > this.highScore) {
+            this.highScore = this.score
+            localStorage.setItem("highscore", this.highScore)
+        }
+
+        this.scoreText.setText(
+            "Score: " + this.score +
+            " | High Score: " + this.highScore
+        )
 
         // reset scale supaya tidak terus membesar
         this.scene.tweens.killTweensOf(this.scoreText)
